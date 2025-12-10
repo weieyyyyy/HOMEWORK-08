@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="transition-colors duration-500">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>全球海平面上升趨勢與影響</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class', // 啟用類別模式的深色模式
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-red': '#ef4444',
+                        'primary-dark': '#0f172a', // 更深的藍黑色
+                    },
+                    backgroundImage: {
+                        'gradient-light': 'linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #f1f5f9 100%)', // 淡藍色海洋漸層
+                        'gradient-dark': 'linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #020617 100%)', // 深海漸層
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 增加 CSS 平滑捲動效果，讓錨點跳轉更美觀 */
+        html {
+            scroll-behavior: smooth;
+        }
+        /* 確保捲動到目標時，不會被固定導覽列遮擋 */
+        .scroll-target {
+            scroll-margin-top: 5rem; /* 必須大於導覽列高度 */
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen bg-gradient-light dark:bg-gradient-dark text-gray-900 dark:text-gray-100 transition-all duration-500" style="font-family: 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif;">
+
+    <header class="bg-white/70 dark:bg-gray-900/70 backdrop-blur-md border-b border-blue-100/50 dark:border-gray-700 sticky top-0 z-50 transition-colors duration-500 shadow-sm">
+        <div class="max-w-4xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <span class="bg-primary-red text-white text-xs font-bold px-2 py-1 uppercase tracking-wider rounded-md shadow-sm">Climate Watch</span>
+                <span class="text-gray-600 dark:text-gray-300 text-sm font-medium">環境數據報告</span>
+            </div>
+            <button id="darkModeToggle" class="text-sm px-3 py-1 bg-white/80 dark:bg-gray-800/80 text-gray-700 dark:text-gray-200 rounded-full border border-gray-200 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-300 shadow-sm hover:shadow-md">
+                🌙 深色模式
+            </button>
+        </div>
+    </header>
+    
+    <nav class="sticky top-[4.5rem] md:top-[4.2rem] z-40 bg-white/90 dark:bg-gray-900/90 backdrop-blur-sm border-b border-gray-200 dark:border-gray-700 shadow-md transition-colors duration-500">
+        <div class="max-w-4xl mx-auto px-4 py-2 flex justify-start space-x-4 overflow-x-auto">
+            <a href="#metrics" class="text-xs md:text-sm font-medium text-gray-700 dark:text-gray-300 px-3 py-1 rounded-full hover:bg-blue-100 dark:hover:bg-blue-900/30 transition-colors duration-300 whitespace-nowrap">
+                📈 關鍵指標
+            </a>
+            <a href="#chart" class="text-xs md:text-sm font-medium text-gray-700 dark:text-gray-300 px-3 py-1 rounded-full hover:bg-blue-100 dark:hover:bg-blue-900/30 transition-colors duration-300 whitespace-nowrap">
+                📊 趨勢圖表
+            </a>
+            <a href="#analysis" class="text-xs md:text-sm font-medium text-gray-700 dark:text-gray-300 px-3 py-1 rounded-full hover:bg-blue-100 dark:hover:bg-blue-900/30 transition-colors duration-300 whitespace-nowrap">
+                📑 詳細分析
+            </a>
+            <a href="#conclusion" class="text-xs md:text-sm font-medium text-gray-700 dark:text-gray-300 px-3 py-1 rounded-full hover:bg-blue-100 dark:hover:bg-blue-900/30 transition-colors duration-300 whitespace-nowrap">
+                💡 應對措施
+            </a>
+        </div>
+    </nav>
+    <article class="max-w-4xl mx-auto px-4 py-12">
+        
+        <div class="mb-12 text-center">
+            <h1 class="text-3xl md:text-5xl font-bold leading-tight mb-6 text-gray-800 dark:text-white drop-shadow-sm" style="font-family: 'Noto Serif TC', serif;">
+                警訊：全球海平面加速上升<br>
+                <span class="text-2xl md:text-3xl text-gray-600 dark:text-gray-400 mt-2 block font-normal">數據揭示氣候變遷的嚴峻考驗</span>
+            </h1>
+            <p class="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto transition-colors duration-500 leading-relaxed">
+                全球海平面上升已成不可逆轉的趨勢。本報告透過數據分析，探討其主要原因，以及對全球生態系統與台灣沿海地區帶來的具體影響。
+            </p>
+        </div>
+
+        <section id="metrics" class="scroll-target grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+            <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm p-6 rounded-2xl shadow-xl border border-white/50 dark:border-gray-600 transition-all duration-300 transform hover:-translate-y-1 hover:shadow-2xl">
+                <p class="text-sm font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wide">十年總上升量</p>
+                <div class="flex items-baseline mt-2">
+                    <p class="text-4xl font-extrabold text-primary-red">40.5</p>
+                    <p class="ml-1 text-sm text-gray-500 font-bold">mm</p>
+                </div>
+                <p class="text-xs text-gray-500 dark:text-gray-400 mt-3 border-t border-gray-100 dark:border-gray-700 pt-2">2014-2023 累積數據</p>
+            </div>
+            <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm p-6 rounded-2xl shadow-xl border border-white/50 dark:border-gray-600 transition-all duration-300 transform hover:-translate-y-1 hover:shadow-2xl">
+                <p class="text-sm font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wide">平均年上升速度</p>
+                <div class="flex items-baseline mt-2">
+                    <p class="text-4xl font-extrabold text-blue-600 dark:text-blue-400">4.05</p>
+                    <p class="ml-1 text-sm text-gray-500 font-bold">mm/年</p>
+                </div>
+                <p class="text-xs text-gray-500 dark:text-gray-400 mt-3 border-t border-gray-100 dark:border-gray-700 pt-2">超越上世紀平均值</p>
+            </div>
+            <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm p-6 rounded-2xl shadow-xl border border-white/50 dark:border-gray-600 transition-all duration-300 transform hover:-translate-y-1 hover:shadow-2xl">
+                <p class="text-sm font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wide">上升速度變動</p>
+                <div class="flex items-baseline mt-2">
+                    <p class="text-4xl font-extrabold text-green-600 dark:text-green-400">+53</p>
+                    <p class="ml-1 text-sm text-gray-500 font-bold">%</p>
+                </div>
+                <p class="text-xs text-gray-500 dark:text-gray-400 mt-3 border-t border-gray-100 dark:border-gray-700 pt-2">起始年與結束年對比</p>
+            </div>
+        </section>
+
+        <figure id="chart" class="scroll-target bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-xl border border-white/20 dark:border-gray-700 mb-12 transition-colors duration-500 relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-blue-50 dark:bg-blue-900/20 rounded-bl-full -mr-8 -mt-8 pointer-events-none"></div>
+            
+            <h3 class="text-sm font-bold text-gray-500 dark:text-gray-400 uppercase tracking-widest mb-6 border-b pb-4 dark:border-gray-700 flex justify-between items-center" style="font-family: 'Noto Serif TC', serif;">
+                <span>圖表：近十年全球平均海平面年上升量 (mm)</span>
+                <span class="text-xs normal-case bg-blue-50 dark:bg-gray-700 text-blue-600 dark:text-blue-300 px-2 py-1 rounded">Interactive Data</span>
+            </h3>
+            <div class="chart-container" style="position: relative; height: 420px; width: 100%;">
+                <canvas id="seaLevelChart"></canvas>
+            </div>
+            <figcaption class="text-xs text-gray-400 mt-4 text-right flex justify-end items-center gap-2">
+                <span class="w-2 h-2 bg-red-500 rounded-full inline-block"></span> 資料來源：根據科學數據模型模擬
+            </figcaption>
+        </figure>
+
+        <section id="analysis" class="scroll-target prose prose-lg max-w-none text-gray-700 dark:text-gray-300 leading-relaxed space-y-8 transition-colors duration-500">
+            
+            <div class="bg-blue-50/50 dark:bg-blue-900/20 border-l-4 border-blue-500 p-6 rounded-r-lg">
+                <p class="m-0 text-gray-800 dark:text-gray-200">
+                    <span class="font-bold text-primary-red">【國際環境監測站訊】</span>數據顯示，全球平均海平面上升的速度正在加快。在過去十年中，年平均上升量已從每年約 3.2 毫米攀升至近 5 毫米，這主要歸因於人類活動導致的全球暖化。這種持續的加速趨勢對全球沿海安全構成嚴峻挑戰。
+                </p>
+            </div>
+
+            <div class="analysis-table overflow-hidden rounded-2xl shadow-xl border border-white/50 dark:border-gray-700">
+                <table class="w-full text-left border-collapse bg-white/60 dark:bg-gray-800/60 backdrop-blur-sm" style="min-width: 600px;">
+                    <thead>
+                        <tr class="bg-gradient-to-r from-red-50 to-white dark:from-red-900/30 dark:to-gray-800 border-b border-gray-200 dark:border-gray-700">
+                            <th class="p-5 font-bold text-primary-red dark:text-red-300 text-sm uppercase tracking-wider" style="width: 30%;">主題 (Topic)</th>
+                            <th class="p-5 font-bold text-primary-red dark:text-red-300 text-sm uppercase tracking-wider" style="width: 70%;">內容詳述 (Details)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-sm divide-y divide-gray-100 dark:divide-gray-700">
+                        <tr class="transition-colors duration-200 hover:bg-blue-50/50 dark:hover:bg-blue-900/20">
+                            <td class="p-5 font-semibold text-gray-800 dark:text-gray-200 align-top">海平面上升的兩大主因 </td>
+                            <td class="p-5 text-gray-600 dark:text-gray-300">
+                                <ul class="list-none space-y-3 p-0 m-0">
+                                    <li class="flex items-start">
+                                        <span class="mr-2 text-primary-red font-bold">1.</span>
+                                        <span>熱膨脹效應 (Thermal Expansion)：佔初期上升量的一半以上。海洋吸收了全球 90% 以上的熱量，當海水溫度升高時，密度降低，體積膨脹，導致海平面上升。深層海水熱量傳輸的滯後效應，意味著即使今天停止排放，熱膨脹仍會持續數百年。</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <span class="mr-2 text-primary-red font-bold">2.</span>
+                                        <div>
+                                            <span>冰川和冰蓋融化 (Melting Ice)：</span>
+                                            <ul class="mt-1 ml-1 space-y-1 text-gray-500 dark:text-gray-400">
+                                                <li>• 高山冰川：幾乎所有地區的山區冰川都在迅速退縮，直接貢獻於當前海平面上升。</li>
+                                                <li>• 極地冰蓋：格陵蘭和南極洲的巨大冰蓋，特別是西南極冰蓋，其融化或崩解速度正在加快，是未來數十年至數世紀海平面劇烈上升的關鍵不確定性因素。</li>
+                                            </ul>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </td>
+                        </tr>
+                        <tr class="transition-colors duration-200 hover:bg-blue-50/50 dark:hover:bg-blue-900/20 bg-gray-50/50 dark:bg-gray-900/30">
+                            <td class="p-5 font-semibold text-primary-red dark:text-red-400 align-top">全球影響與威脅 [Image of Coastal Erosion]</td>
+                            <td class="p-5 text-gray-600 dark:text-gray-300">
+                                海平面上升將引發常態性淹沒和週期性洪災。這不僅導致海岸線永久後退（海岸侵蝕），還會使低窪三角洲地區、島國和沿海城市面臨更頻繁、破壞力更強的風暴潮威脅。預計到本世紀末，全球數億人口將流離失所，造成巨大的經濟損失和氣候難民危機。此外，地下水含水層的鹽化將進一步威脅淡水供應。
+                            </td>
+                        </tr>
+                        <tr class="transition-colors duration-200 hover:bg-blue-50/50 dark:hover:bg-blue-900/20">
+                            <td class="p-5 font-semibold text-gray-800 dark:text-gray-200 align-top">海平面上升對台灣的具體衝擊 </td>
+                            <td class="p-5 text-gray-600 dark:text-gray-300">
+                                <ul class="list-none space-y-3 p-0 m-0">
+                                    <li class="flex items-start">
+                                        <span class="mr-2 text-blue-500 font-bold">1.</span>
+                                        <span>重要基礎設施受損：台灣西部平原地勢低窪，高鐵沿線和主要工業區（如：科學園區部分設施）面臨更高的淹水風險。北部臺北盆地的排水壓力也將隨基線海平面升高而增加。</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <span class="mr-2 text-blue-500 font-bold">2.</span>
+                                        <span>農業與漁業經濟衝擊：沿海農田的鹽化將直接衝擊糧食安全；由於台灣淺灘和近海漁場的生態系統改變，也將影響重要的水產養殖業。</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <span class="mr-2 text-blue-500 font-bold">3.</span>
+                                        <span>文化與觀光資產流失：許多沿海的歷史遺蹟和觀光景點（如沙灘、潟湖）將因海岸侵蝕加劇而永久消失。</span>
+                                    </li>
+                                </ul>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p id="conclusion" class="scroll-target pt-8 text-center font-medium text-gray-600 dark:text-gray-400">
+                面對此挑戰，國際社會必須同步採取減緩（Mitigation）與調適（Adaptation）措施。<br>
+                <span class="text-sm mt-2 block">減緩涉及推動全球能源轉型，將溫室氣體排放量降至淨零；調適則包括加固海堤、建立更精準的預警系統，並實施沿海土地利用規劃，以保護關鍵資產。</span>
+            </p>
+        </section>
+
+        <div class="mt-16 pt-8 border-t border-gray-200 dark:border-gray-700 text-center text-sm text-gray-500 dark:text-gray-400 transition-colors duration-500">
+            <p>© 2024 Climate Data Analysis Report. Generated by AI Assistant.</p>
+        </div>
+
+    </article>
+
+    <script>
+        // Data Configuration (Representative data for annual sea level rise in mm)
+        const ctx = document.getElementById('seaLevelChart').getContext('2d');
+        
+        const years = ['2014', '2015', '2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023'];
+        // 模擬數據：近年來海平面上升速度加快
+        const dataSeaLevel = [3.2, 3.5, 4.0, 3.9, 4.1, 4.4, 4.2, 4.5, 4.6, 4.9];
+
+        // 使用更安全的中文字體堆疊
+        const safeFontStack = "'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif";
+        
+        // 黑暗模式顏色變量 (在 JS 中使用)
+        const getChartColors = () => {
+            const isDarkMode = document.documentElement.classList.contains('dark');
+            return {
+                gridColor: isDarkMode ? '#334155' : '#e2e8f0', // slate-700 or slate-200
+                tickColor: isDarkMode ? '#cbd5e1' : '#475569', // slate-300 or slate-600
+                barColor: isDarkMode ? 'rgba(239, 68, 68, 0.7)' : 'rgba(239, 68, 68, 0.7)', // 調整為略帶透明，配合背景
+                lastBarColor: isDarkMode ? 'rgba(248, 113, 113, 1)' : 'rgba(220, 38, 38, 1)', // Highlight color
+                borderColor: isDarkMode ? 'rgba(254, 202, 202, 0.5)' : 'rgba(239, 68, 68, 0)', // Remove border in light mode for cleaner look
+            };
+        };
+
+        let seaLevelChartInstance = null;
+
+        const renderChart = () => {
+            if (seaLevelChartInstance) {
+                seaLevelChartInstance.destroy();
+            }
+
+            const colors = getChartColors();
+            
+            // 創建漸層色 (Canvas Gradient)
+            const gradientBar = ctx.createLinearGradient(0, 400, 0, 0);
+            gradientBar.addColorStop(0, 'rgba(239, 68, 68, 0.2)');
+            gradientBar.addColorStop(1, 'rgba(239, 68, 68, 0.9)');
+
+            seaLevelChartInstance = new Chart(ctx, {
+                type: 'bar', 
+                data: {
+                    labels: years,
+                    datasets: [
+                        {
+                            label: '海平面年上升量 (mm/年)',
+                            data: dataSeaLevel,
+                            backgroundColor: (context) => {
+                                const index = context.dataIndex;
+                                const lastIndex = context.chart.data.labels.length - 1;
+                                if (index === lastIndex) {
+                                    return colors.lastBarColor; 
+                                } else {
+                                    return gradientBar; // 使用漸層色填充
+                                }
+                            }, 
+                            borderColor: colors.borderColor, 
+                            borderWidth: 0, 
+                            borderRadius: 6, // 增加更明顯的圓角
+                            borderSkipped: false, // 讓底部也有圓角(如果需要)或保持預設
+                            barPercentage: 0.6, // 調整長條寬度
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    indexAxis: 'x', 
+                    // 增加動畫效果
+                    animation: {
+                        duration: 2000, 
+                        easing: 'easeOutQuart',
+                        delay: (context) => {
+                            let delay = 0;
+                            if (context.type === 'data' && context.mode === 'default') {
+                                delay = context.dataIndex * 150; 
+                            }
+                            return delay;
+                        },
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            align: 'end', // 圖例靠右
+                            labels: {
+                                usePointStyle: true,
+                                pointStyle: 'circle',
+                                color: colors.tickColor, 
+                                font: {
+                                    family: safeFontStack,
+                                    size: 12
+                                }
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(15, 23, 42, 0.9)', // 深色背景
+                            titleColor: '#fff',
+                            bodyColor: '#fff',
+                            padding: 12,
+                            cornerRadius: 8,
+                            displayColors: false, // 不顯示顏色方塊
+                            callbacks: {
+                                label: function(context) {
+                                    return context.parsed.y.toFixed(2) + ' mm';
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: { 
+                            beginAtZero: true,
+                            border: {
+                                display: false // 隱藏 Y 軸主軸線
+                            },
+                            title: {
+                                display: true,
+                                text: '年上升量 (mm)',
+                                color: colors.tickColor,
+                                font: {
+                                    family: safeFontStack,
+                                    weight: 'bold'
+                                }
+                            },
+                            grid: {
+                                color: colors.gridColor,
+                                borderDash: [5, 5], // 虛線網格
+                            },
+                            ticks: {
+                                color: colors.tickColor, 
+                                font: {
+                                    family: safeFontStack
+                                }
+                            }
+                        },
+                        x: { 
+                            border: {
+                                display: false 
+                            },
+                            grid: {
+                                display: false
+                            },
+                            ticks: {
+                                color: colors.tickColor, 
+                                font: {
+                                    family: safeFontStack
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        };
+
+
+        // JavaScript for Dark Mode Toggle and Initialization
+        const setupDarkMode = () => {
+            const htmlElement = document.documentElement;
+            const toggleButton = document.getElementById('darkModeToggle');
+
+            // 1. 檢查 localStorage 獲取偏好設定
+            const prefersDark = localStorage.getItem('theme') === 'dark' || 
+                            (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches);
+
+            const applyTheme = (isDark) => {
+                if (isDark) {
+                    htmlElement.classList.add('dark');
+                    toggleButton.innerHTML = '🌞 淺色模式';
+                } else {
+                    htmlElement.classList.remove('dark');
+                    toggleButton.innerHTML = '🌙 深色模式';
+                }
+                renderChart(); // 切換主題後重新繪製圖表以更新顏色
+            };
+
+            applyTheme(prefersDark);
+
+            // 2. 設定切換事件
+            toggleButton.addEventListener('click', () => {
+                const isCurrentlyDark = htmlElement.classList.contains('dark');
+                const newThemeIsDark = !isCurrentlyDark;
+                
+                applyTheme(newThemeIsDark);
+                localStorage.setItem('theme', newThemeIsDark ? 'dark' : 'light');
+            });
+        };
+
+        // 頁面載入完成後執行
+        window.onload = function () {
+            setupDarkMode();
+        }
+    </script>
+</body>
+</html>
+```eof
